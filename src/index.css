@@ -1,0 +1,129 @@
+/*
+ * Charte du site vitrine.
+ *
+ * Elle reprend celle de l'application — mêmes teintes de données, même échelle
+ * typographique, même tracking négatif dès le corps 17 — et lui ajoute l'or de
+ * la marque. Le site est sombre et le reste : le logotype est de l'or sur noir,
+ * une version claire l'affaiblirait sans rien apporter.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Or de la marque. Couleur d'identité : elle ne rend jamais rien cliquable. */
+  --gold:      #d9b055;
+  --gold-lit:  #f0d492;
+  --gold-deep: #8a6520;
+  --gold-soft: rgba(217, 176, 85, 0.14);
+
+  /* Accent interactif — le bleu, comme dans l'application. */
+  --primary:      #4c9bff;
+  --primary-lit:  #6badff;
+  --primary-soft: rgba(76, 155, 255, 0.16);
+  --on-primary:   #05192e;
+
+  /* Surfaces, de la plus basse à la plus haute. */
+  --void:      #0b0b0d;
+  --parchment: #121214;
+  --canvas:    #17171a;
+  --raised:    #1e1e22;
+
+  /* Encre */
+  --ink:    #f2f2f4;
+  --ink-72: #b9b9c0;
+  --ink-48: #86868e;
+
+  --hairline: #2c2c32;
+  --divider:  #232328;
+
+  /* Signaux — mêmes rôles que dans l'application. */
+  --positive: #56cc73;
+  --negative: #ff8a4c;
+
+  /* Teintes de données */
+  --teal:   #3fc0d2;
+  --mauve:  #e878cf;
+  --green:  #56cc73;
+  --amber:  #e5a03c;
+  --violet: #a396ee;
+
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   18px;
+  --r-xl:   26px;
+  --r-pill: 9999px;
+
+  --s-xxs: 4px;
+  --s-xs:  8px;
+  --s-sm:  12px;
+  --s-md:  17px;
+  --s-lg:  24px;
+  --s-xl:  32px;
+  --s-xxl: 48px;
+  --s-section: 112px;
+
+  --font-display: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --page: 1120px;
+  --nav: 68px;
+}
+
+/* Sur petit écran, 112 px de respiration entre sections deviennent un trou :
+   la page se parcourt au pouce, pas à la molette. */
+@media (max-width: 720px) {
+  :root { --s-section: 72px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+/* La barre du haut est collante : sans cette marge, une ancre amène le titre
+   juste en dessous d'elle, donc invisible. */
+:target, section[id] { scroll-margin-top: calc(var(--nav) + var(--s-lg)); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--font-text);
+  letter-spacing: -0.374px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, figure, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-lit); }
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--primary-lit); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--gold); color: #17120a; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Échelle typographique — identique à celle de l'application, un cran plus haut
+   pour le titre d'ouverture, qui doit tenir seul sur un écran. */
+.t-mega    { font: 600 clamp(40px, 6.2vw, 76px)/1.04 var(--font-display); letter-spacing: -0.03em; }
+.t-hero    { font: 600 clamp(32px, 4.4vw, 54px)/1.08 var(--font-display); letter-spacing: -0.025em; }
+.t-display { font: 600 clamp(26px, 3vw, 38px)/1.12 var(--font-display); letter-spacing: -0.02em; }
+.t-lead    { font: 400 clamp(19px, 1.9vw, 25px)/1.42 var(--font-display); letter-spacing: -0.01em; }
+.t-tagline { font: 600 21px/1.24 var(--font-display); letter-spacing: -0.01em; }
+.t-body    { font: 400 17px/1.55 var(--font-text); letter-spacing: -0.374px; }
+.t-caption { font: 400 14px/1.5 var(--font-text); letter-spacing: -0.224px; }
+.t-fine    { font: 400 12px/1.4 var(--font-text); letter-spacing: -0.12px; }
+
+.eyebrow {
+  font: 600 12px/1 var(--font-text);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
