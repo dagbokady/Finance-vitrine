@@ -247,8 +247,8 @@ function Enveloppes() {
 
 const PRIVACY = [
   {
-    label: 'Un fichier, chez toi',
-    body: 'Tes données vivent dans une base locale, dans ton dossier utilisateur. Pas de serveur, pas de compte, pas de synchronisation.',
+    label: 'Un fichier chiffré, chez toi',
+    body: `Tes données vivent dans une base locale, chiffrée en AES-256. Ouvert avec un éditeur, le fichier ne montre que du bruit ${'\u2014'} ni texte, ni structure. Pas de serveur, pas de compte, pas de synchronisation.`,
   },
   {
     label: 'Rien ne sort',
@@ -256,11 +256,11 @@ const PRIVACY = [
   },
   {
     label: 'Un code stocké nulle part',
-    body: 'Seule l’empreinte du code d’accès est conservée. Il n’existe nulle part en clair, et il n’y a aucune récupération possible en cas d’oubli.',
+    body: `La clé de chiffrement dérive du code d’accès, et ne vit qu’en mémoire. Rien n’est conservé ${'\u2014'} pas même une empreinte : ouvrir la base *est* la vérification du code. Il n’y a donc aucune récupération possible en cas d’oubli.`,
   },
   {
     label: 'Ce que le verrou ne fait pas',
-    body: 'Il protège l’application, pas le disque. Quelqu’un ayant accès à ta session pourrait lire le fichier directement. Pour aller plus loin, active le chiffrement de ton système.',
+    body: `Verrouiller referme la base et oublie la clé. Mais tant que le coffre est ouvert, les données sont lisibles ${'\u2014'} le chiffrement protège le disque, pas une session laissée ouverte devant quelqu’un.`,
   },
 ]
 
@@ -400,7 +400,10 @@ const COLUMNS = [
   },
   {
     title: 'Données',
-    items: ['Base locale', 'Aucune synchronisation', 'Verrou par code', 'Moteur embarqué', 'Manuel intégré'],
+    items: [
+      'Base chiffrée AES-256', 'Aucune synchronisation', 'Verrou par code',
+      'Moteur embarqué', 'Manuel intégré',
+    ],
   },
 ]
 
