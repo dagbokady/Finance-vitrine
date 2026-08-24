@@ -1,128 +1,123 @@
 /*
- * Charte du site vitrine.
+ * Charte du site , système Nike, palette de la marque.
  *
- * Elle reprend celle de l'application — mêmes teintes de données, même échelle
- * typographique, même tracking négatif dès le corps 17 — et lui ajoute l'or de
- * la marque. Le site est sombre et le reste : le logotype est de l'or sur noir,
- * une version claire l'affaiblirait sans rien apporter.
+ * Le système Nike repose sur une idée simple : l'image parle, le chrome se
+ * tait. Contraste typographique extrême , un seul étage d'affichage capitales
+ * au-dessus d'un chrome en 12–16 px ,, noir et blanc plus un gris d'atelier,
+ * aucun dégradé, aucune ombre, aucun angle arrondi sur les conteneurs. La
+ * pilule est réservée aux actions.
+ *
+ * La seule couleur du système est l'or du logotype. Il tient exactement le rôle
+ * que le rouge « solde » tient chez Nike : un signal de prix, jamais du décor.
+ *
+ * Substitutions de fontes documentées par le système : Bebas Neue pour l'étage
+ * d'affichage (Futura ND), Inter pour le chrome (Helvetica Now). Toutes deux
+ * embarquées , le site ne fait aucune requête vers l'extérieur.
  */
 
+@import '@fontsource/bebas-neue/index.css';
+@import '@fontsource-variable/inter/index.css';
+
 :root {
-  color-scheme: dark;
+  /* Marque , noir, blanc, or. */
+  --ink:         #111111;
+  --on-primary:  #ffffff;
+  --canvas:      #ffffff;
+  --soft-cloud:  #f5f5f5;
 
-  /* Or de la marque. Couleur d'identité : elle ne rend jamais rien cliquable. */
-  --gold:      #d9b055;
-  --gold-lit:  #f0d492;
-  --gold-deep: #8a6520;
-  --gold-soft: rgba(217, 176, 85, 0.14);
-
-  /* Accent interactif — le bleu, comme dans l'application. */
-  --primary:      #4c9bff;
-  --primary-lit:  #6badff;
-  --primary-soft: rgba(76, 155, 255, 0.16);
-  --on-primary:   #05192e;
-
-  /* Surfaces, de la plus basse à la plus haute. */
-  --void:      #0b0b0d;
-  --parchment: #121214;
-  --canvas:    #17171a;
-  --raised:    #1e1e22;
+  /* Or du logotype. Signal, jamais décor. */
+  --gold:      #8a6520;
+  --gold-lit:  #b58a32;
+  --gold-pale: #f0d492;
 
   /* Encre */
-  --ink:    #f2f2f4;
-  --ink-72: #b9b9c0;
-  --ink-48: #86868e;
+  --charcoal: #39393b;
+  --ash:      #4b4b4d;
+  --mute:     #707072;
+  --stone:    #9e9ea0;
 
-  --hairline: #2c2c32;
-  --divider:  #232328;
+  /* Filets , la seule profondeur du système. */
+  --hairline:      #cacacb;
+  --hairline-soft: #e5e5e5;
 
-  /* Signaux — mêmes rôles que dans l'application. */
-  --positive: #56cc73;
-  --negative: #ff8a4c;
+  /* Sémantique */
+  --success: #007d48;
+  --sale:    #d30005;
 
-  /* Teintes de données */
-  --teal:   #3fc0d2;
-  --mauve:  #e878cf;
-  --green:  #56cc73;
-  --amber:  #e5a03c;
-  --violet: #a396ee;
+  /* Rayons , zéro partout, sauf sur les actions. */
+  --r-none: 0px;
+  --r-sm:   18px;
+  --r-md:   24px;
+  --r-lg:   30px;
+  --r-full: 9999px;
 
-  --r-sm:   8px;
-  --r-md:   12px;
-  --r-lg:   18px;
-  --r-xl:   26px;
-  --r-pill: 9999px;
+  /* Espacement, base 8. */
+  --s-xxs: 2px;
+  --s-xs:  4px;
+  --s-sm:  8px;
+  --s-md:  12px;
+  --s-lg:  18px;
+  --s-xl:  24px;
+  --s-xxl: 30px;
+  --s-section: 48px;
 
-  --s-xxs: 4px;
-  --s-xs:  8px;
-  --s-sm:  12px;
-  --s-md:  17px;
-  --s-lg:  24px;
-  --s-xl:  32px;
-  --s-xxl: 48px;
-  --s-section: 112px;
+  --font-display: 'Bebas Neue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-text: 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  --font-display: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-text: 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
-
-  --page: 1120px;
-  --nav: 68px;
-}
-
-/* Sur petit écran, 112 px de respiration entre sections deviennent un trou :
-   la page se parcourt au pouce, pas à la molette. */
-@media (max-width: 720px) {
-  :root { --s-section: 72px; }
+  --page: 1440px;
+  --nav: 60px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-/* La barre du haut est collante : sans cette marge, une ancre amène le titre
-   juste en dessous d'elle, donc invisible. */
-:target, section[id] { scroll-margin-top: calc(var(--nav) + var(--s-lg)); }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--void);
+  background: var(--canvas);
   color: var(--ink);
-  font: 400 17px/1.55 var(--font-text);
-  letter-spacing: -0.374px;
+  font: 400 16px/1.5 var(--font-text);
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, p, figure, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 
-a { color: var(--primary); text-decoration: none; }
-a:hover { color: var(--primary-lit); }
+/* Rien n'est souligné, sauf les liens de texte courant. */
+a { color: inherit; text-decoration: none; }
 
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--primary-lit); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--gold); color: #17120a; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--on-primary); }
 
 .num { font-variant-numeric: tabular-nums; }
 
-/* Échelle typographique — identique à celle de l'application, un cran plus haut
-   pour le titre d'ouverture, qui doit tenir seul sur un écran. */
-.t-mega    { font: 600 clamp(40px, 6.2vw, 76px)/1.04 var(--font-display); letter-spacing: -0.03em; }
-.t-hero    { font: 600 clamp(32px, 4.4vw, 54px)/1.08 var(--font-display); letter-spacing: -0.025em; }
-.t-display { font: 600 clamp(26px, 3vw, 38px)/1.12 var(--font-display); letter-spacing: -0.02em; }
-.t-lead    { font: 400 clamp(19px, 1.9vw, 25px)/1.42 var(--font-display); letter-spacing: -0.01em; }
-.t-tagline { font: 600 21px/1.24 var(--font-display); letter-spacing: -0.01em; }
-.t-body    { font: 400 17px/1.55 var(--font-text); letter-spacing: -0.374px; }
-.t-caption { font: 400 14px/1.5 var(--font-text); letter-spacing: -0.224px; }
-.t-fine    { font: 400 12px/1.4 var(--font-text); letter-spacing: -0.12px; }
-
-.eyebrow {
-  font: 600 12px/1 var(--font-text);
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
+/*
+ * Échelle typographique.
+ *
+ * Un seul étage d'affichage, puis un saut direct au chrome 12–16 px. C'est ce
+ * vide au milieu qui produit l'effet « affiche au-dessus, catalogue en
+ * dessous » , il est voulu, pas à combler.
+ */
+.t-campaign {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8.6vw, 96px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
 }
+.t-h-xl     { font: 500 clamp(24px, 2.6vw, 32px)/1.2 var(--font-text); }
+.t-h-lg     { font: 500 24px/1.2 var(--font-text); }
+.t-h-md     { font: 500 16px/1.75 var(--font-text); }
+.t-body     { font: 400 16px/1.5 var(--font-text); }
+.t-strong   { font: 500 16px/1.5 var(--font-text); }
+.t-button   { font: 500 16px/1.5 var(--font-text); }
+.t-button-sm{ font: 500 14px/1.5 var(--font-text); }
+.t-caption  { font: 500 14px/1.5 var(--font-text); }
+.t-caption-sm { font: 500 12px/1.5 var(--font-text); }
+.t-utility  { font: 500 9px/1.75 var(--font-text); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

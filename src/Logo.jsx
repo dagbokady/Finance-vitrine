@@ -19,7 +19,7 @@ const LETTER =
 export function Logo({ size = 40, className }) {
   // `useId` plutôt qu'un compteur de module : deux marques sur une même page
   // partageraient sinon le premier dégradé déclaré, et incrémenter une variable
-  // pendant le rendu est un effet de bord — le rendu doit rester pur.
+  // pendant le rendu est un effet de bord , le rendu doit rester pur.
   const id = useId().replace(/:/g, '')
 
   return (
@@ -64,7 +64,7 @@ export function Logo({ size = 40, className }) {
   )
 }
 
-/** La lettre seule, sans carreau — pour les filigranes et les puces. */
+/** La lettre seule, sans carreau , pour les filigranes et les puces. */
 export function Glyph({ size = 18, className }) {
   const id = useId().replace(/:/g, '')
 

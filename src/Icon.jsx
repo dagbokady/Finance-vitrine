@@ -3,7 +3,7 @@
  *
  * Aucun emoji : un emoji change de forme selon la plateforme et casse
  * l'alignement optique. Seules les icônes réellement utilisées par le site
- * sont reprises — inutile d'embarquer le jeu complet.
+ * sont reprises , inutile d'embarquer le jeu complet.
  */
 
 const PATHS = {

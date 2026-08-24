@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Logo, Glyph } from './Logo'
-import { Icon, Platform } from './Icon'
+import { useState } from 'react'
+import { Logo } from './Logo'
+import { Platform } from './Icon'
 import { EnvelopeDemo } from './EnvelopeDemo'
+import downloads from './downloads.json'
 
 import accueilClair from './assets/shots/accueil-clair.png'
 import accueilSombre from './assets/shots/accueil-sombre.png'
@@ -16,490 +17,419 @@ import './App.css'
 
 const VERSION = '0.1.0'
 
-/* ------------------------------------------------------------------ chrome */
+/* ---------------------------------------------------------------- chrome */
+
+function UtilityBar() {
+  return (
+    <div className="utility">
+      <div className="wrap utility-inner t-caption-sm">
+        <span>Version {VERSION}</span>
+        <span aria-hidden="true">·</span>
+        <span>macOS, ws, Linux</span>
+        <span aria-hidden="true">·</span>
+        <span>Rien à installer d’autre</span>
+      </div>
+    </div>
+  )
+}
+
+const NAV = [
+  { href: '#principe', label: 'Le principe' },
+  { href: '#fonctions', label: 'Fonctions' },
+  { href: '#enveloppes', label: 'Enveloppes' },
+  { href: '#confidentialite', label: 'Confidentialité' },
+]
 
 function Nav() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
-      <div className="nav-inner">
-        <a className="nav-brand" href="#haut">
-          <Logo size={30} />
-          <span className="nav-name">Finances</span>
+    <header className="nav">
+      <div className="wrap nav-inner">
+        <a className="nav-brand" href="#haut" aria-label="Finances , accueil">
+          <Logo size={28} />
         </a>
-        <nav className="nav-links t-caption">
-          <a href="#principe">Le principe</a>
-          <a href="#fonctions">Fonctions</a>
-          <a href="#confidentialite">Confidentialité</a>
+        <nav className="nav-links t-strong">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ))}
         </nav>
-        <a className="btn btn-primary" href="#telecharger">Télécharger</a>
+        <a className="pill pill-ink t-button-sm" href="#telecharger">Télécharger</a>
       </div>
     </header>
   )
 }
 
-/** Capture d'écran présentée dans un cadre de fenêtre, barre de titre comprise. */
-function Frame({ src, alt, className = '' }) {
-  return (
-    <figure className={`frame ${className}`}>
-      <div className="frame-bar">
-        <span className="frame-dot" />
-        <span className="frame-dot" />
-        <span className="frame-dot" />
-      </div>
-      <img src={src} alt={alt} loading="lazy" />
-    </figure>
-  )
-}
+/* ------------------------------------------------------------------ hero */
 
-/* -------------------------------------------------------------------- hero */
-
+/**
+ * Bloc de campagne.
+ *
+ * Le titre est posé sur le fond encre, pas sur une carte : le système ne
+ * connaît qu'un seul étage d'affichage, et il occupe toute la largeur.
+ */
 function Hero() {
-  const [theme, setTheme] = useState('sombre')
+  const [colorway, setColorway] = useState('sombre')
 
   return (
-    <section className="hero" id="haut">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="page hero-inner">
-        <p className="eyebrow">Application de bureau · macOS · Windows · Linux</p>
-
-        <h1 className="t-mega hero-title">
-          Tes finances au franc près,
-          <br />
-          <span className="gold">sur ta machine</span> et nulle part ailleurs.
-        </h1>
-
-        <p className="t-lead hero-lead">
-          Un gestionnaire de finances personnelles en FCFA. Il tourne hors ligne, garde
-          tout en local, et ne fait aucune moyenne sur ton dos&nbsp;: ce qu’il annonce,
-          c’est ce que tu as saisi.
-        </p>
-
-        <div className="hero-actions">
-          <a className="btn btn-primary btn-lg" href="#telecharger">
-            <Icon name="download" size={18} />
-            Télécharger — gratuit
-          </a>
-          <a className="btn btn-ghost btn-lg" href="#principe">
-            Comment ça marche
-            <Icon name="arrow-right" size={17} />
+    <section className="campaign" id="haut">
+      <div className="wrap campaign-inner">
+        <div className="campaign-copy">
+          <h1 className="t-campaign">
+            Tes comptes.<br />Ta machine.<br />Rien d’autre.
+          </h1>
+          <p className="t-body campaign-lead">
+            Un gestionnaire de finances personnelles en FCFA, pour macOS, Windows et
+            Linux. Hors ligne, sans compte, sans serveur — et rien à installer à côté.
+          </p>
+          <a className="pill pill-canvas t-button campaign-cta" href="#telecharger">
+            Télécharger
           </a>
         </div>
 
-        <p className="t-fine hero-fine">
-          Version {VERSION} · Aucun compte, aucun abonnement, aucune donnée envoyée
-        </p>
-
-        <div className="hero-shot">
-          <div className="shot-switch" role="tablist" aria-label="Apparence">
-            {['sombre', 'clair'].map((value) => (
-              <button
-                key={value}
-                role="tab"
-                aria-selected={theme === value}
-                className={`shot-tab t-caption ${theme === value ? 'shot-tab-on' : ''}`}
-                onClick={() => setTheme(value)}
-              >
-                {value === 'sombre' ? 'Sombre' : 'Clair'}
-              </button>
-            ))}
-          </div>
-          <Frame
-            src={theme === 'sombre' ? accueilSombre : accueilClair}
-            alt={`Tableau de bord de l’application, apparence ${theme}`}
+        <figure className="campaign-shot">
+          <img
+            src={colorway === 'sombre' ? accueilSombre : accueilClair}
+            alt={`Tableau de bord de l’application, apparence ${colorway}`}
           />
-        </div>
+          {/*
+            Les deux apparences se choisissent comme un coloris : deux pastilles
+            sous l'image, pas un interrupteur de réglages.
+          */}
+          <figcaption className="swatches">
+            {[
+              { id: 'sombre', label: 'Apparence sombre', fill: '#161618' },
+              { id: 'clair', label: 'Apparence claire', fill: '#f5f5f7' },
+            ].map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={`swatch ${colorway === option.id ? 'swatch-on' : ''}`}
+                style={{ '--fill': option.fill }}
+                aria-pressed={colorway === option.id}
+                aria-label={option.label}
+                onClick={() => setColorway(option.id)}
+              />
+            ))}
+            <span className="t-caption-sm swatch-label">2 apparences</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
 }
 
-/* ---------------------------------------------------------------- principe */
+/* -------------------------------------------------------------- principe */
+
+const PRINCIPE = [
+  {
+    label: 'Ce qui s’est passé',
+    body: 'Ton solde d’aujourd’hui ne vient que des opérations que tu as réellement enregistrées. Rien d’autre ne le fait bouger.',
+  },
+  {
+    label: 'Ce qui est prévu',
+    body: 'La projection ne repose que sur tes abonnements et tes dépenses annoncées. Aucune moyenne, aucune extrapolation.',
+  },
+  {
+    label: 'Ce qui ne se déduit jamais tout seul',
+    body: 'Une échéance d’abonnement est projetée sur le calendrier, et ne devient une opération que le jour où tu la confirmes. Un virement entre tes portefeuilles n’est pas une dépense. Un remboursement reçu n’est pas un revenu.',
+  },
+]
 
 function Principe() {
   return (
-    <section className="section" id="principe">
-      <div className="page">
-        <p className="eyebrow">Le principe</p>
-        <h2 className="t-hero section-title">
-          Deux choses que la plupart des applications mélangent.
-        </h2>
-
-        <div className="split">
-          <article className="split-card">
-            <span className="split-index t-fine">01</span>
-            <h3 className="t-display">Ce qui s’est passé</h3>
-            <p className="t-body">
-              Ton solde d’aujourd’hui ne vient que des opérations que tu as réellement
-              enregistrées. Rien d’autre ne le fait bouger.
-            </p>
-          </article>
-
-          <article className="split-card">
-            <span className="split-index t-fine">02</span>
-            <h3 className="t-display">Ce qui est prévu</h3>
-            <p className="t-body">
-              La projection ne repose que sur tes abonnements et tes dépenses annoncées.
-              Aucune moyenne, aucune extrapolation.
-            </p>
-          </article>
-        </div>
-
-        <p className="t-lead principe-note">
-          Une échéance d’abonnement n’est <strong>jamais</strong> déduite toute seule&nbsp;:
-          elle est projetée sur le calendrier, et ne devient une opération réelle que le
-          jour où tu la confirmes. Un virement entre tes portefeuilles n’est pas une
-          dépense. Un remboursement reçu n’est pas un revenu.
-        </p>
+    <section className="band" id="principe">
+      <div className="wrap">
+        <h2 className="t-h-xl band-title">Le principe</h2>
+        <dl className="rows">
+          {PRINCIPE.map((row) => (
+            <div className="row" key={row.label}>
+              <dt className="t-h-md row-label">{row.label}</dt>
+              <dd className="t-body row-body">{row.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
 }
 
-/* --------------------------------------------------------------- fonctions */
+/* ------------------------------------------------------------- fonctions */
 
-const FEATURES = [
+const CARDS = [
   {
-    id: 'enveloppes',
-    icon: 'target',
-    eyebrow: 'Enveloppes mensuelles',
-    title: 'Prévenu avant le dépassement, pas après.',
-    body: (
-      <>
-        <p className="t-body">
-          Tes catégories se rangent en grands postes — le nécessaire, pour moi,
-          l’épargne — et chaque poste porte une enveloppe. L’application croise trois
-          choses&nbsp;: la limite que tu t’es fixée, ce qui est <em>déjà dépensé</em>, et
-          ce qui est <em>déjà engagé</em> d’ici la fin du mois.
-        </p>
-        <p className="t-body">
-          C’est la troisième qui compte. Elle permet d’annoncer «&nbsp;ce qui est prévu
-          dépasse l’enveloppe&nbsp;» pendant qu’il est encore temps.
-        </p>
-        <p className="t-caption feature-aside">
-          Un poste peut n’avoir <strong>aucune limite</strong>&nbsp;: ses dépenses sont
-          alors suivies et comptées, jamais plafonnées.
-        </p>
-      </>
-    ),
-    demo: <EnvelopeDemo />,
-  },
-  {
-    id: 'calendrier',
-    icon: 'calendar',
-    eyebrow: 'Calendrier et objectifs journaliers',
-    title: 'Un mois qui se lit d’un coup d’œil.',
-    body: (
-      <>
-        <p className="t-body">
-          Chaque journée porte ce qui y est tombé et ce qui doit y tomber. Fixe un rythme
-          de dépense par jour et le mois se colore&nbsp;: vert quand tu es resté en
-          dessous, orange quand tu as dépassé, l’intensité disant de combien.
-        </p>
-        <p className="t-body">
-          C’est différent d’une enveloppe, qui raisonne sur le mois entier. Le calendrier
-          raisonne sur la journée.
-        </p>
-      </>
-    ),
     shot: calendrier,
-    alt: 'Calendrier mensuel, chaque jour coloré selon la tenue de l’objectif',
+    name: 'Calendrier',
+    sub: 'Objectifs journaliers',
+    body: 'Vert en dessous du rythme, orange au-dessus, l’intensité disant de combien.',
   },
   {
-    id: 'projection',
-    icon: 'trending',
-    eyebrow: 'Projection',
-    title: 'Où tu en seras dans six mois.',
-    body: (
-      <>
-        <p className="t-body">
-          Trois niveaux de lecture, au choix&nbsp;: <strong>engagé</strong> (abonnements
-          et échéances certaines), <strong>attendu</strong> (avec les dépenses probables),
-          <strong> maximal</strong> (avec les achats seulement envisagés).
-        </p>
-        <p className="t-body">
-          Chaque mois affiche son point bas — le moment où tu seras au plus juste, qui
-          n’est presque jamais la fin du mois.
-        </p>
-      </>
-    ),
     shot: projection,
-    alt: 'Projection sur six mois avec le point bas de chaque mois',
+    name: 'Projection',
+    sub: 'Six mois, trois niveaux',
+    body: 'Engagé, attendu, maximal. Chaque mois affiche son point bas.',
   },
   {
-    id: 'portefeuilles',
-    icon: 'wallet',
-    eyebrow: 'Portefeuilles',
-    title: 'Wave, Orange Money, Djamo, et les espèces.',
-    body: (
-      <>
-        <p className="t-body">
-          Ton argent est réparti entre plusieurs endroits, et l’application le sait.
-          Chaque portefeuille a son solde, sa couleur et son icône. Les virements de
-          l’un à l’autre déplacent l’argent sans créer ni dépense ni revenu.
-        </p>
-        <div className="chips">
-          {['Espèces', 'Wave', 'Orange Money', 'MTN MoMo', 'Moov Money', 'Djamo',
-            'Trésor Money', 'Push', 'Western Union', 'Banque', 'Épargne'].map((name) => (
-            <span key={name} className="chip t-caption">{name}</span>
-          ))}
-        </div>
-      </>
-    ),
     shot: portefeuilles,
-    alt: 'Répartition du solde entre onze portefeuilles',
+    name: 'Portefeuilles',
+    sub: 'Mobile money, banque, espèces',
+    body: 'Wave, Orange Money, Djamo, MTN MoMo. Les virements ne créent ni dépense ni revenu.',
   },
   {
-    id: 'dettes',
-    icon: 'undo',
-    eyebrow: 'Dettes',
-    title: 'Ce que tu dois, ce qu’on te doit.',
-    body: (
-      <p className="t-body">
-        Dans les deux sens, avec les remboursements partiels, les échéances et les
-        retards. Un remboursement peut créer l’opération correspondante, ou pas —
-        si tu l’as déjà saisie à la main.
-      </p>
-    ),
     shot: dettes,
-    alt: 'Suivi des dettes dans les deux sens',
+    name: 'Dettes',
+    sub: 'Dans les deux sens',
+    body: 'Remboursements partiels, échéances, retards.',
   },
   {
-    id: 'saisie',
-    icon: 'plus',
-    eyebrow: 'Saisie',
-    title: 'Une dépense en moins de cinq secondes.',
-    body: (
-      <>
-        <p className="t-body">
-          <kbd>⌘N</kbd> pour une dépense, <kbd>⌘⇧N</kbd> pour une entrée d’argent —
-          un cadeau, une aide, une vente. Le champ montant accepte
-          {' '}<code>5k</code>, <code>1.5k</code>, <code>2M</code> autant que
-          {' '}<code>130 000</code>.
-        </p>
-        <p className="t-body">
-          Catégorie et moyen de paiement se choisissent dans des listes rangées par
-          grand poste, avec un raccourci vers celles que tu utilises le plus.
-        </p>
-      </>
-    ),
     shot: saisie,
-    alt: 'Feuille de saisie rapide d’une dépense',
+    name: 'Saisie',
+    sub: 'Dépense ou entrée d’argent',
+    body: 'Le champ montant accepte 5k, 1.5k, 2M autant que 130 000.',
+  },
+  {
+    shot: verrou,
+    name: 'Verrou',
+    sub: 'Code d’accès local',
+    body: 'Automatique après dix minutes. Seule l’empreinte du code est conservée.',
   },
 ]
 
 function Fonctions() {
   return (
-    <section className="section" id="fonctions">
-      <div className="page">
-        <p className="eyebrow">Ce que ça fait</p>
-        <h2 className="t-hero section-title">
-          Six écrans, et rien qui ne serve à rien.
-        </h2>
-      </div>
-
-      <div className="features">
-        {FEATURES.map((feature, index) => (
-          <article
-            key={feature.id}
-            id={feature.id}
-            className={`feature ${index % 2 ? 'feature-reverse' : ''}`}
-          >
-            <div className="page feature-inner">
-              <div className="feature-text">
-                <p className="eyebrow feature-eyebrow">
-                  <Icon name={feature.icon} size={15} />
-                  {feature.eyebrow}
-                </p>
-                <h3 className="t-display feature-title">{feature.title}</h3>
-                {feature.body}
+    <section className="band" id="fonctions">
+      <div className="wrap">
+        <h2 className="t-h-xl band-title">Ce que ça fait</h2>
+        <ul className="grid">
+          {CARDS.map((card) => (
+            <li className="card" key={card.name}>
+              <div className="card-stage">
+                <img src={card.shot} alt={`Écran ${card.name} de l’application`} loading="lazy" />
               </div>
-              <div className="feature-visual">
-                {feature.demo ?? <Frame src={feature.shot} alt={feature.alt} />}
-              </div>
-            </div>
-          </article>
-        ))}
+              <p className="t-strong card-name">{card.name}</p>
+              <p className="t-caption card-sub">{card.sub}</p>
+              <p className="t-body card-body">{card.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
 
-/* ---------------------------------------------------------- confidentialité */
+/* ------------------------------------------------------------ enveloppes */
+
+function Enveloppes() {
+  return (
+    <section className="band band-cloud" id="enveloppes">
+      <div className="wrap enveloppes">
+        <div className="enveloppes-copy">
+          <h2 className="t-h-xl band-title">Prévenu avant, pas après</h2>
+          <p className="t-body">
+            Chaque grand poste porte une enveloppe. L’application croise la limite que tu
+            t’es fixée, ce qui est déjà dépensé, et ce qui est déjà engagé d’ici la fin du
+            mois. C’est le troisième qui permet d’annoncer le dépassement pendant qu’il est
+            encore temps.
+          </p>
+          <p className="t-body">
+            Un poste peut n’avoir aucune limite. Ses dépenses sont alors suivies et
+            comptées, jamais plafonnées.
+          </p>
+          <p className="t-caption enveloppes-note">
+            Le calcul ci-contre est celui du logiciel, repris tel quel.
+          </p>
+        </div>
+        <EnvelopeDemo />
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------- confidentialité */
 
 const PRIVACY = [
   {
-    icon: 'database',
-    title: 'Un fichier, chez toi',
+    label: 'Un fichier, chez toi',
     body: 'Tes données vivent dans une base locale, dans ton dossier utilisateur. Pas de serveur, pas de compte, pas de synchronisation.',
   },
   {
-    icon: 'wifi',
-    title: 'Rien ne sort',
-    body: 'Le moteur de calcul n’écoute que sur la boucle locale — 127.0.0.1 — et n’accepte que les requêtes portant un jeton régénéré à chaque lancement.',
+    label: 'Rien ne sort',
+    body: 'Le moteur de calcul n’écoute que sur la boucle locale , 127.0.0.1 , et n’accepte que les requêtes portant un jeton régénéré à chaque lancement.',
   },
   {
-    icon: 'shield',
-    title: 'Un code qui n’est stocké nulle part',
-    body: 'L’application se verrouille, seule après dix minutes d’inactivité. Seule l’empreinte du code est conservée : il n’existe nulle part en clair.',
+    label: 'Un code stocké nulle part',
+    body: 'Seule l’empreinte du code d’accès est conservée. Il n’existe nulle part en clair, et il n’y a aucune récupération possible en cas d’oubli.',
   },
   {
-    icon: 'book-open',
-    title: 'Le mode d’emploi est dedans',
-    body: 'Douze chapitres intégrés, qui expliquent surtout les décisions qui surprennent — et pourquoi elles ont été prises.',
+    label: 'Ce que le verrou ne fait pas',
+    body: 'Il protège l’application, pas le disque. Quelqu’un ayant accès à ta session pourrait lire le fichier directement. Pour aller plus loin, active le chiffrement de ton système.',
   },
 ]
 
 function Confidentialite() {
   return (
-    <section className="section section-raised" id="confidentialite">
-      <div className="page">
-        <p className="eyebrow">Confidentialité</p>
-        <h2 className="t-hero section-title">
-          Personne d’autre ne voit ton argent.
-        </h2>
-        <p className="t-lead section-lead">
-          Ce n’est pas une promesse commerciale, c’est une conséquence de l’architecture&nbsp;:
-          il n’y a aucun serveur à qui envoyer quoi que ce soit.
+    <section className="band" id="confidentialite">
+      <div className="wrap">
+        <h2 className="t-h-xl band-title">Confidentialité</h2>
+        <p className="t-body band-lead">
+          Ce n’est pas une promesse commerciale. Il n’y a aucun serveur à qui envoyer
+          quoi que ce soit.
         </p>
-
-        <div className="privacy">
-          <ul className="privacy-list">
-            {PRIVACY.map((item) => (
-              <li key={item.title} className="privacy-item">
-                <span className="privacy-icon"><Icon name={item.icon} size={19} /></span>
-                <div>
-                  <h3 className="t-tagline">{item.title}</h3>
-                  <p className="t-body privacy-body">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <Frame src={verrou} alt="Écran de verrouillage de l’application"  />
-        </div>
-
-        <p className="t-caption privacy-honest">
-          <Icon name="alert" size={15} />
-          Le verrou protège l’application, pas le disque. Quelqu’un ayant accès à ta
-          session pourrait lire le fichier directement&nbsp;; pour aller plus loin, active
-          le chiffrement de ton système.
-        </p>
+        <dl className="rows">
+          {PRIVACY.map((row) => (
+            <div className="row" key={row.label}>
+              <dt className="t-h-md row-label">{row.label}</dt>
+              <dd className="t-body row-body">{row.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------ téléchargement */
+/* ---------------------------------------------------------- téléchargement */
 
+/**
+ * Ce qui est réellement téléchargeable.
+ *
+ * `src/downloads.json` est écrit par `npm run sync:downloads`, qui regarde ce
+ * que le dépôt de l'application a construit. Une plateforme sans fichier
+ * n'obtient pas de bouton : mieux vaut le dire que promettre un lien mort.
+ */
 const BUILDS = [
   {
     id: 'mac',
     name: 'macOS',
     detail: 'Apple Silicon',
-    file: `Finances-${VERSION}-arm64.dmg`,
-    note: 'Ouvre le DMG, glisse l’application dans Applications.',
-    warn: 'Application non signée : au premier lancement, clic droit sur l’icône → Ouvrir → Ouvrir. Une seule fois.',
+    note: 'Ouvre le DMG, glisse l’application dans Applications. Non signée : au premier lancement, clic droit sur l’icône, puis Ouvrir.',
   },
   {
     id: 'windows',
     name: 'Windows',
     detail: '64 bits',
-    file: `Finances-${VERSION}-setup.exe`,
-    alt: `Finances-${VERSION}-portable.exe`,
-    note: 'Installation par utilisateur : aucune élévation de privilèges demandée. La version portable ne s’installe pas — un seul fichier, pour une clé USB.',
-    warn: 'Non signée : SmartScreen affichera « Windows a protégé votre ordinateur ». Informations complémentaires → Exécuter quand même.',
+    note: 'Installation par utilisateur, sans élévation de privilèges. Non signée : SmartScreen demandera une confirmation. La version portable ne s’installe pas.',
   },
   {
     id: 'linux',
     name: 'Linux',
     detail: 'AppImage ou .deb',
-    file: `Finances-${VERSION}.AppImage`,
-    note: 'Rends le fichier exécutable, puis lance-le. Un paquet .deb est aussi fourni.',
+    note: 'Rends le fichier exécutable, puis lance-le.',
   },
 ]
 
+const megabytes = (bytes) => `${Math.round(bytes / 1e6)} Mo`
+
 function Telecharger() {
   return (
-    <section className="section" id="telecharger">
-      <div className="page">
-        <p className="eyebrow">Télécharger</p>
-        <h2 className="t-hero section-title">Gratuit, et sans contrepartie.</h2>
-        <p className="t-lead section-lead">
-          Pas de version d’essai, pas de compte à créer, pas de fonction réservée à un
-          abonnement. Il n’y a rien à vendre&nbsp;: l’application ne collecte rien.
+    <section className="band band-cloud" id="telecharger">
+      <div className="wrap">
+        <h2 className="t-h-xl band-title">Télécharger</h2>
+        <p className="t-body band-lead">
+          Pas de version d’essai, pas de compte, pas de fonction réservée à un abonnement.
         </p>
 
-        <div className="builds">
-          {BUILDS.map((build) => (
-            <article key={build.id} className="build">
-              <span className="build-mark"><Platform name={build.id} size={26} /></span>
-              <h3 className="t-tagline">{build.name}</h3>
-              <p className="t-caption build-detail">{build.detail}</p>
+        <ul className="grid grid-3">
+          {BUILDS.map((build) => {
+            const release = downloads[build.id]
+            const extra = release?.also
 
-              <a className="btn btn-primary build-btn" href={`#${build.id}`}>
-                <Icon name="download" size={17} />
-                Télécharger
-              </a>
+            return (
+              <li className="build" key={build.id}>
+                <span className="build-mark"><Platform name={build.id} size={28} /></span>
+                <p className="t-h-lg build-name">{build.name}</p>
+                <p className="t-caption build-detail">{build.detail}</p>
+                {/* L'or tient ici le rôle du prix : c'est le seul signal chromatique. */}
+                <p className="t-caption build-price">{release ? 'Gratuit' : 'Pas encore construit'}</p>
 
-              <p className="t-fine build-file num">{build.file}</p>
-              {build.alt && <p className="t-fine build-file num">{build.alt}</p>}
-              <p className="t-caption build-note">{build.note}</p>
-              {build.warn && (
-                <p className="t-fine build-warn">
-                  <Icon name="alert" size={13} />
-                  {build.warn}
-                </p>
-              )}
-            </article>
-          ))}
-        </div>
+                {release ? (
+                  <>
+                    <a className="pill pill-ink t-button build-cta" href={release.url} download>
+                      Télécharger · {megabytes(release.bytes)}
+                    </a>
+                    <ul className="build-files">
+                      <li className="t-caption-sm num build-file">{release.file}</li>
+                      {extra && (
+                        <li className="t-caption-sm build-file">
+                          <a className="build-alt" href={extra.url} download>
+                            {extra.file} · {megabytes(extra.bytes)}
+                          </a>
+                        </li>
+                      )}
+                    </ul>
+                    <p className="t-caption build-note">{build.note}</p>
+                  </>
+                ) : (
+                  <p className="t-caption build-note build-pending">
+                    Ce système n’est pas encore compilé. Le moteur de calcul ne peut être
+                    construit que sur la plateforme qu’il vise&nbsp;: l’installeur paraîtra
+                    dès la première version publiée.
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ul>
 
-        <div className="prereq">
-          <h3 className="t-tagline">Un prérequis, un seul</h3>
-          <p className="t-body">
-            <strong>Python 3.12 ou plus récent</strong> doit être installé sur la machine.
-            Le moteur de calcul est écrit en Python&nbsp;; l’application crée son propre
-            environnement au premier lancement, ce qui prend quelques minutes. Une fenêtre
-            te dit où ça en est pendant ce temps.
-          </p>
-          <p className="t-caption prereq-note">
-            Sous Windows, installe-le depuis python.org en cochant
-            {' '}<em>« Add python.exe to PATH »</em>. macOS et la plupart des distributions
-            Linux le fournissent déjà.
-          </p>
-        </div>
+        <dl className="rows rows-flush">
+          <div className="row">
+            <dt className="t-h-md row-label">Aucun prérequis</dt>
+            <dd className="t-body row-body">
+              Rien à installer à côté : pas de runtime, pas de base de données, pas de
+              compte. Le moteur de calcul voyage compilé dans l’application. Tu
+              télécharges, tu ouvres, ça marche.
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   )
 }
 
-/* ------------------------------------------------------------------ footer */
+/* ---------------------------------------------------------------- footer */
+
+const COLUMNS = [
+  {
+    title: 'L’application',
+    items: ['Le principe', 'Enveloppes mensuelles', 'Objectifs journaliers', 'Projection', 'Portefeuilles', 'Dettes'],
+  },
+  {
+    title: 'Plateformes',
+    items: [
+      'macOS \u2014 Apple Silicon', 'Windows \u2014 installeur', 'Windows \u2014 portable',
+      'Linux \u2014 AppImage', 'Linux \u2014 .deb',
+    ],
+  },
+  {
+    title: 'Données',
+    items: ['Base locale', 'Aucune synchronisation', 'Verrou par code', 'Moteur embarqué', 'Manuel intégré'],
+  },
+]
 
 function Footer() {
   return (
     <footer className="footer">
-      <div className="page footer-inner">
-        <div className="footer-brand">
-          <Logo size={36} />
-          <div>
-            <p className="t-tagline">Finances</p>
-            <p className="t-caption footer-sub">
-              Gestionnaire de finances personnelles en FCFA — local, hors ligne.
+      <div className="wrap">
+        <div className="footer-columns">
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <p className="t-strong footer-title">{column.title}</p>
+              <ul className="footer-list">
+                {column.items.map((item) => (
+                  <li className="t-caption footer-item" key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="footer-brand">
+            <Logo size={32} />
+            <p className="t-caption footer-item">
+              Gestionnaire de finances personnelles en FCFA. Local, hors ligne.
             </p>
           </div>
         </div>
 
-        <p className="t-fine footer-fine">
-          <Glyph size={13} />
-          Version {VERSION} · macOS, Windows, Linux · Usage personnel
+        <p className="t-utility footer-fine">
+          Finances {VERSION} · Usage personnel · Aucune donnée n’est collectée, transmise
+          ni stockée en dehors de ta machine
         </p>
       </div>
     </footer>
@@ -509,11 +439,13 @@ function Footer() {
 export default function App() {
   return (
     <>
+      <UtilityBar />
       <Nav />
       <main>
         <Hero />
         <Principe />
         <Fonctions />
+        <Enveloppes />
         <Confidentialite />
         <Telecharger />
       </main>

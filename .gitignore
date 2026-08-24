@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Binaires copiés depuis le dépôt de l'application par `npm run sync:downloads`.
+public/downloads

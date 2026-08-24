@@ -1,0 +1,27 @@
+{
+  "mac": {
+    "file": "Finances-0.1.0-arm64.dmg",
+    "url": "/downloads/Finances-0.1.0-arm64.dmg",
+    "bytes": 152965700
+  },
+  "windows": {
+    "file": "Finances-0.1.0-setup.exe",
+    "url": "/downloads/Finances-0.1.0-setup.exe",
+    "bytes": 120829697,
+    "also": {
+      "file": "Finances-0.1.0-portable.exe",
+      "url": "/downloads/Finances-0.1.0-portable.exe",
+      "bytes": 120533557
+    }
+  },
+  "linux": {
+    "file": "Finances-0.1.0.AppImage",
+    "url": "/downloads/Finances-0.1.0.AppImage",
+    "bytes": 166350384,
+    "also": {
+      "file": "finance-manager_0.1.0_amd64.deb",
+      "url": "/downloads/finance-manager_0.1.0_amd64.deb",
+      "bytes": 130093996
+    }
+  }
+}
