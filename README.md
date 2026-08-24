@@ -11,6 +11,27 @@ npm run preview  # sert dist/
 npm run lint
 ```
 
+## Les fichiers à télécharger
+
+Les installeurs ne sont **pas** hébergés par le site : ils pèsent de 120 à 170 Mo, plus que
+la limite d'un fichier versionné sur GitHub, et `public/downloads/` est ignoré par Git. Un
+site déployé depuis le dépôt n'aurait donc aucun binaire à servir, et chaque bouton
+répondrait « Fichier non disponible sur le site ».
+
+Les boutons pointent vers les fichiers joints à la *release* du dépôt de l'application. Le
+manifeste se régénère depuis le dossier de construction, avec l'adresse de la release :
+
+```bash
+npm run sync:downloads -- --base https://github.com/dagbokady/FinanceManager/releases/download/v0.1.0
+```
+
+Chaque adresse est éprouvée avant l'écriture du manifeste : on demande les premiers octets,
+on refuse une page HTML déguisée en binaire, et la taille affichée sur le site est celle du
+fichier *servi*, pas celle de la construction locale.
+
+Sans `--base`, le script copie les fichiers dans `public/downloads/` et le site les sert
+lui-même. C'est commode en local, mais cela ne survit pas au déploiement.
+
 ## Système de design
 
 Le site suit le système **Nike** (`DESIGN-nike.md`), avec la palette de la marque.

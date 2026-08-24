@@ -133,10 +133,16 @@ async function probe(entry) {
       )
       return false
     }
-    // Content-Length manque sur les réponses par morceaux : on ne s'en sert que
-    // s'il est là, et seulement pour signaler une taille manifestement fausse.
-    if (length > 0 && length > 4096 && length !== entry.bytes) {
-      console.warn(`  ·  ${entry.file} : taille annoncée ${length}, attendue ${entry.bytes}`)
+    // La taille affichée doit être celle du fichier *servi*, pas celle de la
+    // construction locale : une release bâtie par l'intégration continue pèse
+    // rarement à l'octet près ce qu'on a compilé sur son poste. La réponse
+    // partielle porte le total dans `Content-Range: bytes 0-511/<total>` ; à
+    // défaut, `Content-Length` fait l'affaire quand la réponse est entière.
+    const total = Number(/\/(\d+)$/.exec(response.headers.get('content-range') ?? '')?.[1] ?? 0)
+    const real = total > 0 ? total : (response.status === 200 && length > 4096 ? length : 0)
+    if (real > 0 && real !== entry.bytes) {
+      console.log(`  ·  ${entry.file} : ${entry.bytes} octets ici, ${real} à l'arrivée, on garde ${real}`)
+      entry.bytes = real
     }
     return true
   } catch (error) {

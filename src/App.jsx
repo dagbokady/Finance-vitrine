@@ -248,7 +248,7 @@ function Enveloppes() {
 const PRIVACY = [
   {
     label: 'Un fichier chiffré, chez toi',
-    body: `Tes données vivent dans une base locale, chiffrée en AES-256. Ouvert avec un éditeur, le fichier ne montre que du bruit ${'\u2014'} ni texte, ni structure. Pas de serveur, pas de compte, pas de synchronisation.`,
+    body: `Tes données vivent dans une base locale, chiffrée en AES-256. Ouvert avec un éditeur, le fichier ne montre que du bruit   , ni texte, ni structure. Pas de serveur, pas de compte, pas de synchronisation.`,
   },
   {
     label: 'Rien ne sort',
@@ -256,11 +256,11 @@ const PRIVACY = [
   },
   {
     label: 'Un code stocké nulle part',
-    body: `La clé de chiffrement dérive du code d’accès, et ne vit qu’en mémoire. Rien n’est conservé ${'\u2014'} pas même une empreinte : ouvrir la base *est* la vérification du code. Il n’y a donc aucune récupération possible en cas d’oubli.`,
+    body: `La clé de chiffrement dérive du code d’accès, et ne vit qu’en mémoire. Rien n’est conservé   , pas même une empreinte : ouvrir la base *est* la vérification du code. Il n’y a donc aucune récupération possible en cas d’oubli.`,
   },
   {
     label: 'Ce que le verrou ne fait pas',
-    body: `Verrouiller referme la base et oublie la clé. Mais tant que le coffre est ouvert, les données sont lisibles ${'\u2014'} le chiffrement protège le disque, pas une session laissée ouverte devant quelqu’un.`,
+    body: `Verrouiller referme la base et oublie la clé. Mais tant que le coffre est ouvert, les données sont lisibles   , le chiffrement protège le disque, pas une session laissée ouverte devant quelqu’un.`,
   },
 ]
 
