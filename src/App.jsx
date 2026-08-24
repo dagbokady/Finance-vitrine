@@ -25,7 +25,7 @@ function UtilityBar() {
       <div className="wrap utility-inner t-caption-sm">
         <span>Version {VERSION}</span>
         <span aria-hidden="true">·</span>
-        <span>macOS, ws, Linux</span>
+        <span>macOS, Windows, Linux</span>
         <span aria-hidden="true">·</span>
         <span>Rien à installer d’autre</span>
       </div>
@@ -189,7 +189,7 @@ const CARDS = [
     shot: verrou,
     name: 'Verrou',
     sub: 'Code d’accès local',
-    body: 'Automatique après dix minutes. Seule l’empreinte du code est conservée.',
+    body: 'Automatique après dix minutes. Le code n’est conservé nulle part, pas même en empreinte.',
   },
 ]
 
@@ -248,7 +248,7 @@ function Enveloppes() {
 const PRIVACY = [
   {
     label: 'Un fichier chiffré, chez toi',
-    body: `Tes données vivent dans une base locale, chiffrée en AES-256. Ouvert avec un éditeur, le fichier ne montre que du bruit   , ni texte, ni structure. Pas de serveur, pas de compte, pas de synchronisation.`,
+    body: `Tes données vivent dans une base locale, chiffrée en AES-256. Ouvert avec un éditeur, le fichier ne montre que du bruit : ni texte, ni structure. Pas de serveur, pas de compte, pas de synchronisation.`,
   },
   {
     label: 'Rien ne sort',
@@ -256,11 +256,11 @@ const PRIVACY = [
   },
   {
     label: 'Un code stocké nulle part',
-    body: `La clé de chiffrement dérive du code d’accès, et ne vit qu’en mémoire. Rien n’est conservé   , pas même une empreinte : ouvrir la base *est* la vérification du code. Il n’y a donc aucune récupération possible en cas d’oubli.`,
+    body: `La clé de chiffrement dérive du code d’accès, et ne vit qu’en mémoire. Rien n’est conservé, pas même une empreinte : ouvrir la base *est* la vérification du code. Il n’y a donc aucune récupération possible en cas d’oubli.`,
   },
   {
     label: 'Ce que le verrou ne fait pas',
-    body: `Verrouiller referme la base et oublie la clé. Mais tant que le coffre est ouvert, les données sont lisibles   , le chiffrement protège le disque, pas une session laissée ouverte devant quelqu’un.`,
+    body: `Verrouiller referme la base et oublie la clé. Mais tant que le coffre est ouvert, les données sont lisibles : le chiffrement protège le disque, pas une session laissée ouverte devant quelqu’un.`,
   },
 ]
 
@@ -394,8 +394,8 @@ const COLUMNS = [
   {
     title: 'Plateformes',
     items: [
-      'macOS \u2014 Apple Silicon', 'Windows \u2014 installeur', 'Windows \u2014 portable',
-      'Linux \u2014 AppImage', 'Linux \u2014 .deb',
+      'macOS, Apple Silicon', 'Windows, installeur', 'Windows, portable',
+      'Linux, AppImage', 'Linux, .deb',
     ],
   },
   {

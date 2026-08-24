@@ -22,7 +22,7 @@
   white-space: nowrap;
   transition: opacity 120ms ease, transform 120ms ease;
 }
-/* Repli à l'appui , le retour tactile du système. */
+/* Repli à l'appui : le retour tactile du système. */
 .pill:active { transform: scale(0.96); opacity: 0.6; }
 
 .pill-ink { background: var(--ink); color: var(--on-primary); }

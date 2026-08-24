@@ -1,4 +1,4 @@
-# Site vitrine , Finances
+# Site vitrine de Finances
 
 Page de présentation de l'application [Finances](../FinanceManager), gestionnaire de
 finances personnelles en FCFA, local et hors ligne.
@@ -36,25 +36,25 @@ lui-même. C'est commode en local, mais cela ne survit pas au déploiement.
 
 Le site suit le système **Nike** (`DESIGN-nike.md`), avec la palette de la marque.
 
-Son principe : l'image parle, le chrome se tait. Contraste typographique extrême , un seul
-étage d'affichage en capitales au-dessus d'un chrome en 12–16 px, sans rien entre les deux ,
-noir et blanc plus un gris d'atelier, **aucun dégradé, aucune ombre, aucun angle arrondi sur
+Son principe : l'image parle, le chrome se tait. Contraste typographique extrême, un seul
+étage d'affichage en capitales au-dessus d'un chrome en 12 à 16 px, sans rien entre les
+deux. Noir et blanc plus un gris d'atelier, **aucun dégradé, aucune ombre, aucun angle arrondi sur
 les conteneurs**. La pilule est réservée aux actions, et c'est tout le vocabulaire de forme.
 
 Substitutions de fontes documentées par le système, toutes deux embarquées via
-`@fontsource` , le site ne fait aucune requête vers l'extérieur&nbsp;:
+`@fontsource` : le site ne fait aucune requête vers l'extérieur&nbsp;:
 
 | Étage | Fonte du système | Substitut |
 |---|---|---|
 | Affichage campagne | Nike Futura ND | **Bebas Neue** 96 px / 0,9 / capitales |
-| Chrome | Helvetica Now | **Inter** 12–16 px, graisses 400 et 500 |
+| Chrome | Helvetica Now | **Inter** 12 à 16 px, graisses 400 et 500 |
 
 Les captures d'écran remplacent la photographie de campagne&nbsp;: c'est le produit qui
 fournit la matière colorée, comme le vêtement chez Nike.
 
 **Les captures sont réelles.** Aucune maquette, aucun écran redessiné pour la photo&nbsp;:
 `src/assets/shots/` vient directement de `npm run verify:ui` dans le dépôt de
-l'application , la vérification visuelle de bout en bout, qui lance l'application sur une
+l'application, la vérification visuelle de bout en bout, qui lance l'application sur une
 base de démonstration et capture chaque écran. Les chiffres affichés sont donc ceux que
 l'application calcule vraiment.
 
@@ -65,19 +65,19 @@ fond assombri où elles occupaient un dixième du cadre.
 **La démonstration d'enveloppe n'est pas maquillée.** `EnvelopeDemo.jsx` reprend le calcul
 du logiciel tel quel (`backend/app/domain/envelopes.py`)&nbsp;: seuil d'alerte à 85&nbsp;%,
 et l'état «&nbsp;sera dépassée&nbsp;» qui vient de la comparaison entre l'enveloppe et le
-*projeté* , le déjà-dépensé plus le déjà-engagé. Bouger le curseur fait passer la carte
+*projeté*, c'est-à-dire le déjà-dépensé plus le déjà-engagé. Bouger le curseur fait passer la carte
 par les mêmes états que l'application.
 
 ## Charte
 
-`src/index.css` reprend celle de l'application , mêmes teintes de données, même échelle
-typographique, même tracking négatif dès le corps 17 , et lui ajoute l'or de la marque.
+`src/index.css` reprend celle de l'application : mêmes teintes de données, même échelle
+typographique, même tracking négatif dès le corps 17, et lui ajoute l'or de la marque.
 
 | Rôle | Variable | Emploi |
 |---|---|---|
 | Tout | `--ink`, `--canvas` | ~95 % de la surface du chrome |
 | Atelier | `--soft-cloud` | Le fond de chaque capture, comme le gris studio des produits |
-| Filets | `--hairline` | La seule profondeur du système , pas une ombre nulle part |
+| Filets | `--hairline` | La seule profondeur du système, pas une ombre nulle part |
 | Signal | `--gold` | **Une** chose : le prix. « Gratuit », et rien d'autre. |
 
 L'or tient exactement le rôle que le rouge « solde » tient chez Nike&nbsp;: un signal de
@@ -92,7 +92,7 @@ surface de produit, et une photographie garde ses couleurs.
 | Fichier | Rôle |
 |---|---|
 | `src/App.jsx` | Les cinq sections de la page, et le contenu |
-| `src/Logo.jsx` | La marque en SVG inline , même tracé que `public/logo.svg` |
+| `src/Logo.jsx` | La marque en SVG inline, même tracé que `public/logo.svg` |
 | `src/Icon.jsx` | Les marques système (macOS, Windows, Linux), en formes pleines |
 | `src/EnvelopeDemo.jsx` | La démonstration interactive d'enveloppe |
 | `src/index.css` | Charte, remise à zéro, échelle typographique |
@@ -100,15 +100,13 @@ surface de produit, et une photographie garde ses couleurs.
 
 ## À faire avant la mise en ligne
 
-Les boutons de téléchargement pointent sur des ancres (`#mac`, `#windows`, `#linux`)&nbsp;:
-il faut les remplacer par les vraies URL des binaires , publiés en *release* GitHub, ou
-hébergés ailleurs. Les noms de fichiers annoncés dans les cartes sont ceux que produit
-`npm run package:mac` / `:win` / `:linux` dans le dépôt de l'application.
+Regénérer le manifeste de téléchargement, voir « Les fichiers à télécharger » plus haut. Les
+noms de fichiers annoncés dans les cartes sont ceux que produit `npm run package:mac` /
+`:win` / `:linux` dans le dépôt de l'application.
 
 La constante `VERSION` en tête de `src/App.jsx` est à garder alignée sur celle du
 `package.json` de l'application.
 
-Le site annonce qu'il n'y a **rien à installer**  c'est vrai depuis que le moteur de calcul
+Le site annonce qu'il n'y a **rien à installer** : c'est vrai depuis que le moteur de calcul
 voyage compilé dans l'application. Si cette promesse changeait, la barre utilitaire, le
 chapeau du bloc de campagne et la ligne « Aucun prérequis » seraient à revoir ensemble.
-# Finance-vitrine

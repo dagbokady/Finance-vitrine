@@ -1,25 +1,25 @@
 /*
- * Charte du site , système Nike, palette de la marque.
+ * Charte du site : système Nike, palette de la marque.
  *
  * Le système Nike repose sur une idée simple : l'image parle, le chrome se
- * tait. Contraste typographique extrême , un seul étage d'affichage capitales
- * au-dessus d'un chrome en 12–16 px ,, noir et blanc plus un gris d'atelier,
- * aucun dégradé, aucune ombre, aucun angle arrondi sur les conteneurs. La
- * pilule est réservée aux actions.
+ * tait. Contraste typographique extrême : un seul étage d'affichage capitales
+ * au-dessus d'un chrome en 12 à 16 px, sans rien entre les deux. Noir et blanc
+ * plus un gris d'atelier, aucun dégradé, aucune ombre, aucun angle arrondi sur
+ * les conteneurs. La pilule est réservée aux actions.
  *
  * La seule couleur du système est l'or du logotype. Il tient exactement le rôle
  * que le rouge « solde » tient chez Nike : un signal de prix, jamais du décor.
  *
  * Substitutions de fontes documentées par le système : Bebas Neue pour l'étage
  * d'affichage (Futura ND), Inter pour le chrome (Helvetica Now). Toutes deux
- * embarquées , le site ne fait aucune requête vers l'extérieur.
+ * embarquées : le site ne fait aucune requête vers l'extérieur.
  */
 
 @import '@fontsource/bebas-neue/index.css';
 @import '@fontsource-variable/inter/index.css';
 
 :root {
-  /* Marque , noir, blanc, or. */
+  /* Marque : noir, blanc, or. */
   --ink:         #111111;
   --on-primary:  #ffffff;
   --canvas:      #ffffff;
@@ -36,7 +36,7 @@
   --mute:     #707072;
   --stone:    #9e9ea0;
 
-  /* Filets , la seule profondeur du système. */
+  /* Filets : la seule profondeur du système. */
   --hairline:      #cacacb;
   --hairline-soft: #e5e5e5;
 
@@ -44,7 +44,7 @@
   --success: #007d48;
   --sale:    #d30005;
 
-  /* Rayons , zéro partout, sauf sur les actions. */
+  /* Rayons : zéro partout, sauf sur les actions. */
   --r-none: 0px;
   --r-sm:   18px;
   --r-md:   24px;
@@ -96,9 +96,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /*
  * Échelle typographique.
  *
- * Un seul étage d'affichage, puis un saut direct au chrome 12–16 px. C'est ce
+ * Un seul étage d'affichage, puis un saut direct au chrome 12 à 16 px. C'est ce
  * vide au milieu qui produit l'effet « affiche au-dessus, catalogue en
- * dessous » , il est voulu, pas à combler.
+ * dessous » : il est voulu, pas à combler.
  */
 .t-campaign {
   font-family: var(--font-display);

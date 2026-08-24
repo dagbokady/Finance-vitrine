@@ -5,7 +5,7 @@ import { useState } from 'react'
  *
  * Le calcul n'est pas maquillé : c'est celui du logiciel, transposé tel quel
  * (`backend/app/domain/envelopes.py`). Le seuil d'alerte est à 85 %, et l'état
- * « sera dépassée » vient de la comparaison entre l'enveloppe et le *projeté* ,
+ * « sera dépassée » vient de la comparaison entre l'enveloppe et le *projeté* :
  * le déjà-dépensé plus ce qui reste engagé d'ici la fin du mois. C'est ce
  * dernier qui permet de prévenir avant le dépassement plutôt qu'après.
  */
