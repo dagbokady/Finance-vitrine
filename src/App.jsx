@@ -300,7 +300,7 @@ const BUILDS = [
     id: 'mac',
     name: 'macOS',
     detail: 'Apple Silicon',
-    note: 'Ouvre le DMG, glisse l’application dans Applications. Non signée : au premier lancement, clic droit sur l’icône, puis Ouvrir.',
+    note: 'Ouvre le DMG, glisse l’application dans Applications. Signée ad hoc, pas par Apple : au premier lancement, macOS prévient que le développeur n’est pas identifié. Réglages Système, Confidentialité et sécurité, Ouvrir quand même. Une seule fois.',
   },
   {
     id: 'windows',
