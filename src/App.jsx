@@ -44,7 +44,7 @@ function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-inner">
-        <a className="nav-brand" href="#haut" aria-label="Finances , accueil">
+        <a className="nav-brand" href="#haut" aria-label="Finances, accueil">
           <Logo size={28} />
         </a>
         <nav className="nav-links t-strong">
@@ -78,7 +78,7 @@ function Hero() {
           </h1>
           <p className="t-body campaign-lead">
             Un gestionnaire de finances personnelles en FCFA, pour macOS, Windows et
-            Linux. Hors ligne, sans compte, sans serveur — et rien à installer à côté.
+            Linux. Hors ligne, sans compte, sans serveur  et rien à installer à côté.
           </p>
           <a className="pill pill-canvas t-button campaign-cta" href="#telecharger">
             Télécharger
@@ -252,7 +252,7 @@ const PRIVACY = [
   },
   {
     label: 'Rien ne sort',
-    body: 'Le moteur de calcul n’écoute que sur la boucle locale , 127.0.0.1 , et n’accepte que les requêtes portant un jeton régénéré à chaque lancement.',
+    body: `Le moteur de calcul n’écoute que sur la boucle locale 127.0.0.1  et n’accepte que les requêtes portant un jeton régénéré à chaque lancement.`,
   },
   {
     label: 'Un code stocké nulle part',

@@ -1,70 +1,39 @@
-<!--
-  Marque de l'application , le F de Finances.
-
-  Trois couleurs, trois rôles, aucun ornement :
-    · l'or    la valeur, la matière de la lettre ;
-    · le blanc la lumière qui la frappe , une arête vive sur les facettes
-              hautes, obtenue en décalant la lettre d'or sur son propre
-              contour clair. C'est un chanfrein, pas une ombre portée. Sa
-              valeur est l'encre claire de l'apparence sombre, réchauffée ;
-    · le noir le fond, jamais un aplat mort : les deux surfaces sombres de
-              l'application (--pearl, --parchment) en dégradé, poussées d'un
-              cran vers le noir. L'icône est découpée dans le logiciel.
-
-  La lettre est un tracé unique, pas trois barres assemblées : le dégradé court
-  d'un bout à l'autre et l'ensemble se lit comme une pièce coulée. Les deux bras
-  sont de longueurs différentes et coupés sur la même diagonale montante , la
-  lettre penche vers la hausse, et rappelle les barres d'enveloppe du logiciel.
-
-  Source de vérité : les PNG, .icns et .ico en sont dérivés par `npm run icon`.
-  Ne pas éditer les fichiers générés.
--->
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <title>Finances</title>
+  <!--
+    Favicon du site.
+
+    Meme marque que l'application, mais le carreau occupe toute la surface et
+    la lettre est agrandie : a 16 px, la marge de 96 px d'une icone macOS
+    mangerait un cinquieme du dessin et la lettre deviendrait illisible.
+
+    Genere en .ico et en PNG par `npm run favicon`. Ne pas editer les derives.
+  -->
   <defs>
-    <!--
-      Or. Huit arrêts, pas trois : deux arrêts donnent un dégradé de logiciel de
-      présentation, il faut le passage sombre → clair → sombre → rappel clair
-      pour que l'œil y lise du métal.
-    -->
-    <linearGradient id="gold" x1="0.12" y1="0" x2="0.72" y2="1">
-      <stop offset="0"    stop-color="#B58A32"/>
+    <linearGradient id="or" x1="0.12" y1="0" x2="0.72" y2="1">
+      <stop offset="0" stop-color="#B58A32"/>
       <stop offset="0.18" stop-color="#E3C173"/>
       <stop offset="0.34" stop-color="#FDF0CF"/>
       <stop offset="0.46" stop-color="#E9C87E"/>
       <stop offset="0.62" stop-color="#B98F35"/>
       <stop offset="0.78" stop-color="#8A6520"/>
       <stop offset="0.90" stop-color="#C9A24A"/>
-      <stop offset="1"    stop-color="#8F6A24"/>
+      <stop offset="1" stop-color="#8F6A24"/>
     </linearGradient>
-
-    <!--
-      Les deux surfaces sombres de l'application, dans cet ordre : --pearl en
-      haut, --parchment en bas, poussé d'un cran vers le noir sur le dernier
-      arrêt. L'icône a ainsi l'air découpée dans l'apparence sombre du logiciel.
-    -->
-    <linearGradient id="tile" x1="0" y1="0" x2="0.55" y2="1">
-      <stop offset="0"    stop-color="#26262A"/>
+    <linearGradient id="fond" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#26262A"/>
       <stop offset="0.55" stop-color="#161618"/>
-      <stop offset="1"    stop-color="#0D0D0F"/>
+      <stop offset="1" stop-color="#0D0D0F"/>
     </linearGradient>
   </defs>
 
-  <!-- Le carreau garde une marge : c'est la convention des icônes macOS. -->
-  <rect x="96" y="96" width="832" height="832" rx="196" fill="url(#tile)"/>
-  <!-- Un liseré d'or, sinon le carreau se fond dans une barre des tâches sombre. -->
-  <rect x="99" y="99" width="826" height="826" rx="193"
-        fill="none" stroke="url(#gold)" stroke-opacity="0.42" stroke-width="5"/>
+  <rect width="1024" height="1024" rx="176" fill="url(#fond)"/>
 
-  <g transform="translate(-5 -5)">
-    <!-- L'arête de lumière : la même lettre, dessous, en blanc chaud. -->
-    <path fill="#F6EFDD"
-          d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450
-             L 604 558 L 434 558 L 434 734 L 326 734 Z"/>
-    <!-- La lettre, décalée de 11 : ce décalage est le chanfrein. -->
+  <!-- Lettre agrandie de 26 % et recentree dans le carreau plein. -->
+  <g transform="translate(512 512) scale(1.26) translate(-512 -512) translate(0 -6)">
+    <path d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450 L 604 558 L 434 558 L 434 734 L 326 734 Z" fill="#F6EFDD"/>
     <g transform="translate(11 11)">
-      <path fill="url(#gold)"
-            d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450
-               L 604 558 L 434 558 L 434 734 L 326 734 Z"/>
+      <path d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450 L 604 558 L 434 558 L 434 734 L 326 734 Z" fill="url(#or)"/>
     </g>
   </g>
 </svg>

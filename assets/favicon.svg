@@ -1,0 +1,39 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <title>Finances</title>
+  <!--
+    Favicon du site.
+
+    Meme marque que l'application, mais le carreau occupe toute la surface et
+    la lettre est agrandie : a 16 px, la marge de 96 px d'une icone macOS
+    mangerait un cinquieme du dessin et la lettre deviendrait illisible.
+
+    Genere en .ico et en PNG par `npm run favicon`. Ne pas editer les derives.
+  -->
+  <defs>
+    <linearGradient id="or" x1="0.12" y1="0" x2="0.72" y2="1">
+      <stop offset="0" stop-color="#B58A32"/>
+      <stop offset="0.18" stop-color="#E3C173"/>
+      <stop offset="0.34" stop-color="#FDF0CF"/>
+      <stop offset="0.46" stop-color="#E9C87E"/>
+      <stop offset="0.62" stop-color="#B98F35"/>
+      <stop offset="0.78" stop-color="#8A6520"/>
+      <stop offset="0.90" stop-color="#C9A24A"/>
+      <stop offset="1" stop-color="#8F6A24"/>
+    </linearGradient>
+    <linearGradient id="fond" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#26262A"/>
+      <stop offset="0.55" stop-color="#161618"/>
+      <stop offset="1" stop-color="#0D0D0F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="176" fill="url(#fond)"/>
+
+  <!-- Lettre agrandie de 26 % et recentree dans le carreau plein. -->
+  <g transform="translate(512 512) scale(1.26) translate(-512 -512) translate(0 -6)">
+    <path d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450 L 604 558 L 434 558 L 434 734 L 326 734 Z" fill="#F6EFDD"/>
+    <g transform="translate(11 11)">
+      <path d="M 326 286 L 698 286 L 672 394 L 434 394 L 434 450 L 630 450 L 604 558 L 434 558 L 434 734 L 326 734 Z" fill="url(#or)"/>
+    </g>
+  </g>
+</svg>

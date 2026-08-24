@@ -87,7 +87,7 @@ hébergés ailleurs. Les noms de fichiers annoncés dans les cartes sont ceux qu
 La constante `VERSION` en tête de `src/App.jsx` est à garder alignée sur celle du
 `package.json` de l'application.
 
-Le site annonce qu'il n'y a **rien à installer** — c'est vrai depuis que le moteur de calcul
+Le site annonce qu'il n'y a **rien à installer**  c'est vrai depuis que le moteur de calcul
 voyage compilé dans l'application. Si cette promesse changeait, la barre utilitaire, le
 chapeau du bloc de campagne et la ligne « Aucun prérequis » seraient à revoir ensemble.
 # Finance-vitrine
